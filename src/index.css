@@ -1,23 +1,24 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-accent: #0f7a52;
-  --color-accent-hover: #0b6141;
-  --color-canvas: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-ink: #111827;
-  --color-muted: #525b6c;
-  --color-line: #e4e7ec;
+  --color-navy-950: #071022;
+  --color-navy-900: #0d1930;
+  --color-navy-850: #11203c;
+  --color-navy-800: #16294b;
+  --color-gold-400: #e7c878;
+  --color-gold-500: #d9af52;
+  --color-gold-600: #b88e33;
+  --color-gold-700: #936d1d;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, .font-display {
@@ -31,6 +32,29 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Subtle glass card treatment */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(13, 25, 48, 0.09);
+}
+
+.dark .glass-panel {
+  background: rgba(13, 25, 48, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Gold primary sheen hover */
+.gold-btn {
+  background: linear-gradient(135deg, #e5c372 0%, #d4a644 100%);
+  color: #071022;
+}
+
+.gold-btn:hover {
+  background: linear-gradient(135deg, #edd087 0%, #dfb456 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

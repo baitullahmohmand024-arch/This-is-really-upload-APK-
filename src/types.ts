@@ -1,17 +1,47 @@
-export interface ApkRecord {
+export interface AppRecord {
   id: string;
   name: string;
-  fileName: string;
-  size: number;
+  slug: string;
+  shortDescription: string;
+  description: string;
+  iconUrl: string;
+  version: string;
+  androidRequirement: string;
+  apkUrl: string;
+  apkFileName: string;
+  fileSize: number;
+  featured: boolean;
   uploadedAt: string;
+  updatedAt: string;
   downloads: number;
-  /** Optional direct URL used in static GitHub/Vercel mode (e.g. GitHub Release URL or /downloads/app.apk). */
-  downloadUrl?: string;
 }
 
-export interface UploadResponse {
-  app: ApkRecord;
-  deleteToken: string;
+export interface HistoryEvent {
+  id: string;
+  appId: string;
+  appName: string;
+  appSlug: string;
+  action: 'uploaded' | 'updated' | 'replaced' | 'deleted';
+  version: string;
+  note: string;
+  timestamp: string;
 }
 
-export type HostMode = 'server' | 'static';
+export type StorageBackend = 'vercel-blob' | 'local-disk';
+
+export interface AuthStatus {
+  authenticated: boolean;
+  setupRequired: boolean;
+  envPasswordConfigured: boolean;
+  storageBackend: StorageBackend;
+  blobConfigured: boolean;
+}
+
+export interface AdminOverview {
+  totalApps: number;
+  totalDownloads: number;
+  featuredApps: number;
+  storageBackend: StorageBackend;
+  apps: AppRecord[];
+  history: HistoryEvent[];
+}

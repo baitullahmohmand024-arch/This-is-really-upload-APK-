@@ -1,16 +1,11 @@
 {
   "rewrites": [
-    { "source": "/d/(.*)", "destination": "/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/((?!api/|assets/|src/assets/).*)", "destination": "/index.html" }
   ],
-  "headers": [
-    {
-      "source": "/downloads/(.*).apk",
-      "headers": [
-        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-        { "key": "Content-Disposition", "value": "attachment" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 30
     }
-  ]
+  }
 }
